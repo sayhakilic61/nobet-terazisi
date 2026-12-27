@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="İzinleri, hafta sonlarını ve geçen aydan kalanı tartan adil nöbet çizelgesi. Biri gelemezse kimin geleceğini söyler.">
+<title>Nöbet Terazisi</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><div class="in">
+  <div><h1>Nöbet Terazisi</h1><p>Bayramı hep aynı kişi tutmasın. İzinleri, hafta sonlarını ve geçen aydan kalanı tartar; adil çizelgeyi yazar.</p></div>
+  <div class="month"><button id="prev" type="button" aria-label="Önceki ay">‹</button><p id="title" aria-live="polite"></p><button id="next" type="button" aria-label="Sonraki ay">›</button></div>
+</div></header>
+<main>
+  <section id="alarm" role="alert" hidden><h2 id="alarm-h"></h2><p id="alarm-p"></p></section>
+  <section class="score" aria-live="polite">
+    <p><b id="s-us"></b><span>puan fark var, en yüklü ile en hafif arasında</span></p>
+    <p class="was"><b id="s-turn"></b><span id="s-turn-t"></span></p>
+    <p id="proof"></p>
+  </section>
+  <section class="sheet" aria-label="Nöbet takvimi">
+    <div id="cal"></div>
+    <div id="cover" hidden><h2 id="cover-h" tabindex="-1"></h2><div id="cover-list"></div><button id="cover-x" type="button">Vazgeç</button></div>
+    <p class="soft">Bir ada dokun: “o gün gelemiyor” dersen kimin gelebileceğini, en adil sonuçtan başlayarak gösterir. Başlangıçtaki ekip örnektir, adlar uydurmadır.</p>
+  </section>
+  <section>
+    <h2>Kimin yükü ne kadar?</h2>
+    <div class="key"><span class="k0">devreden</span><span class="k1">hafta içi</span><span class="k2">hafta sonu</span><span class="k3">tatil</span></div>
+    <div id="bars"></div>
+  </section>
+  <section>
+    <h2>Ekip ve kurallar</h2>
+    <div class="cols">
+      <div>
+        <label for="people">Her satıra bir kişi: Ad | izinli günler | devreden puan</label>
+        <textarea id="people" rows="11" spellcheck="false" maxlength="6000"></textarea>
+        <p id="msg" role="status"></p>
+      </div>
+      <div class="rules">
+        <label for="need">Günde kaç kişi</label><input id="need" type="number" min="1" max="6" inputmode="numeric">
+        <label for="rest">İki nöbet arası boş gün, en az</label><input id="rest" type="number" min="0" max="7" inputmode="numeric">
+        <label for="w-week">Hafta içi puanı</label><input id="w-week" type="number" min="1" max="20" inputmode="numeric">
+        <label for="w-end">Hafta sonu puanı</label><input id="w-end" type="number" min="1" max="20" inputmode="numeric">
+        <label for="w-holiday">Tatil puanı</label><input id="w-holiday" type="number" min="1" max="20" inputmode="numeric">
+        <label for="extra">Ek tatil günleri</label><input id="extra" type="text" placeholder="9-11" maxlength="60">
+        <label for="lock">Şu güne kadar dokunma</label><input id="lock" type="number" min="0" max="31" inputmode="numeric">
+        <p class="soft">Duyurduğun günleri sabitle: ay ortasında izin eklesen de o günler değişmez, kalanlar yeniden dengelenir. 0 yazarsan hepsi yeniden kurulur.</p>
+        <p class="soft">Tarihi değişmeyen resmî tatiller hazır. Dinî bayramları, arife ve 28 Ekim yarım günlerini buraya sen ekle.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Çizelgeyi paylaş</h2>
+    <div class="acts"><button id="copy" type="button">Mesaj olarak kopyala</button><button id="print" type="button">Yazdır</button><button id="csv" type="button">Excel için CSV</button><label for="who" class="hid">Takvim kimin için</label><select id="who"></select><button id="ics" type="button">Takvim dosyası</button><button id="carry" type="button">Puanları devret, gelecek aya geç</button><button id="undo" type="button" hidden>Geri al</button><button id="reset" type="button">Örneğe dön</button></div>
+    <p id="done" role="status"></p>
+    <p class="soft">Liste yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez. Araç yasal çalışma ve dinlenme sürelerini denetlemez; çizelgeyi yürürlüğe koymadan önce iş yerinin kurallarıyla karşılaştır.</p>
+  </section>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
